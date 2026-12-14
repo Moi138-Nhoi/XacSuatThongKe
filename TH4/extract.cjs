@@ -1,0 +1,2 @@
+﻿const fs=require('fs'),z=require('zlib'); let b=fs.readFileSync('ThucHanh04_Bien_ngau_nhien_lien_tuc.pdf').toString('latin1'),n=0;
+for(const m of b.matchAll(/(\d+ \d+ obj[\s\S]*?)stream\r?\n([\s\S]*?)\r?\nendstream/g)){let d=m[1],s=Buffer.from(m[2],'latin1'),o;try{o=d.includes('/FlateDecode')?z.inflateSync(s):s}catch{continue}let t=o.toString('latin1');if(!t.includes('BT'))continue;let ar=[...t.matchAll(/BT([\s\S]*?)ET/g)].flatMap(x=>[...x[1].matchAll(/\(([^)]*)\)/g)].map(y=>y[1]));if(ar.length){n++;if(n>=7&&n<=13)console.log('\nPAGE '+n+'\n'+ar.join(''));}}
